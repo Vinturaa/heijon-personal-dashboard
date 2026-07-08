@@ -1,14 +1,23 @@
 /**
- * date-utils.js — Date and time helpers (Turkish locale)
+ * date-utils.js — Date and time helpers
  */
+
+import { getLanguage } from './i18n.js'
 
 const TR_DAYS = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi']
 const TR_DAYS_SHORT = ['Paz', 'Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt']
+const EN_DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+const EN_DAYS_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 const TR_MONTHS = [
   'Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran',
   'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'
 ]
 const TR_MONTHS_SHORT = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara']
+const EN_MONTHS = [
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December'
+]
+const EN_MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
 export function pad(n) { return String(n).padStart(2, '0') }
 
@@ -25,7 +34,8 @@ export function formatTimeWithSeconds(date = new Date()) {
 }
 
 export function formatDate(date = new Date()) {
-  return `${date.getDate()} ${TR_MONTHS[date.getMonth()]} ${date.getFullYear()}`
+  const months = getLanguage() === 'en' ? EN_MONTHS : TR_MONTHS
+  return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`
 }
 
 export function formatDateShort(date = new Date()) {
@@ -33,11 +43,17 @@ export function formatDateShort(date = new Date()) {
 }
 
 export function getDayName(date = new Date(), short = false) {
-  return short ? TR_DAYS_SHORT[date.getDay()] : TR_DAYS[date.getDay()]
+  const days = getLanguage() === 'en'
+    ? (short ? EN_DAYS_SHORT : EN_DAYS)
+    : (short ? TR_DAYS_SHORT : TR_DAYS)
+  return days[date.getDay()]
 }
 
 export function getMonthName(monthIndex, short = false) {
-  return short ? TR_MONTHS_SHORT[monthIndex] : TR_MONTHS[monthIndex]
+  const months = getLanguage() === 'en'
+    ? (short ? EN_MONTHS_SHORT : EN_MONTHS)
+    : (short ? TR_MONTHS_SHORT : TR_MONTHS)
+  return months[monthIndex]
 }
 
 export function daysUntil(dateStr) {
@@ -64,6 +80,15 @@ export function getFirstDayOfMonth(year, month) {
 
 export function formatRelativeTime(dateStr) {
   const diff = daysUntil(dateStr)
+  if (getLanguage() === 'en') {
+    if (diff === 0) return 'Today'
+    if (diff === 1) return 'Tomorrow'
+    if (diff === -1) return 'Yesterday'
+    if (diff < 0) return `${Math.abs(diff)} days ago`
+    if (diff < 7) return `${diff} days later`
+    if (diff < 30) return `${Math.ceil(diff / 7)} weeks later`
+    return `${Math.ceil(diff / 30)} months later`
+  }
   if (diff === 0) return 'Bugün'
   if (diff === 1) return 'Yarın'
   if (diff === -1) return 'Dün'
@@ -76,6 +101,13 @@ export function formatRelativeTime(dateStr) {
 export function timeAgo(isoString) {
   const diff = Date.now() - new Date(isoString).getTime()
   const mins = Math.floor(diff / 60000)
+  if (getLanguage() === 'en') {
+    if (mins < 1)  return 'now'
+    if (mins < 60) return `${mins}m ago`
+    const hrs = Math.floor(mins / 60)
+    if (hrs < 24)  return `${hrs}h ago`
+    return `${Math.floor(hrs / 24)}d ago`
+  }
   if (mins < 1)  return 'şimdi'
   if (mins < 60) return `${mins}dk önce`
   const hrs = Math.floor(mins / 60)

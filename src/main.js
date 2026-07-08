@@ -23,9 +23,12 @@ import { initWidgetManager } from './components/widget-manager.js'
 import { initSettingsModal } from './components/settings.js'
 
 import { initDragDrop, enableDragDrop, disableDragDrop, loadOrder, resetOrder } from './utils/drag-drop.js'
+import { initLanguage, t } from './utils/i18n.js'
 import { storage } from './utils/storage.js'
 
 document.addEventListener('DOMContentLoaded', () => {
+  initLanguage()
+
   // Initialize Header components
   initSearchBar(document.getElementById('search-bar-container'))
   initNotificationBell(
@@ -122,7 +125,7 @@ document.addEventListener('DOMContentLoaded', () => {
   toggleBtn.addEventListener('click', toggleEditMode)
   exitBtn.addEventListener('click', () => { if (isEditMode) toggleEditMode() })
   resetBtn.addEventListener('click', () => {
-    if (confirm('Widget düzenini sıfırlamak istediğinize emin misiniz?')) {
+    if (confirm(t('Widget düzenini sıfırlamak istediğinize emin misiniz?'))) {
       resetOrder(grid)
     }
   })

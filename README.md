@@ -14,6 +14,7 @@
 ### 🚀 Özellikler
 - **Gelişmiş Widget Sistemi:** Sürükle ve bırak (Drag & Drop) desteği ile arayüzü tamamen kendi kullanım alışkanlıklarınıza göre düzenleyin. İstemediğiniz widget'ları kapatın.
 - **Dinamik Arama & Hızlı Hesaplama:** Arama çubuğu üzerinden (Google, YouTube, Wikipedia, GitHub vb.) hızlıca arama yapın. Aynı çubukta matematiksel formülleri (`2+2`, `15% 200` vb.) anında hesaplayın.
+- **Dil Seçeneği:** Ayarlar bölümünden Türkçe veya İngilizce arayüz dilini seçin.
 - **Zaman Yönetimi:** Pomodoro, Kronometre ve Alarm.
 - **Kişisel Verimlilik:** Notlar & Yapılacaklar (To-Do), Takvim.
 - **Bilgi & Günlük Keşifler:** Hava Durumu, Tarihte Bugün, NASA Günün Görseli.
@@ -47,6 +48,7 @@
 ### 🚀 Features
 - **Advanced Widget System:** Fully customize the interface according to your usage habits with drag-and-drop support. Disable any widgets you don't need.
 - **Dynamic Search & Quick Calculation:** Quickly search across platforms (Google, YouTube, Wikipedia, GitHub, etc.) directly from the search bar. Instantly calculate mathematical formulas (`2+2`, `15% 200`, etc.) in the same bar.
+- **Language Option:** Choose Turkish or English as the interface language from Settings.
 - **Time Management:** Pomodoro, Chronometer, and Alarm.
 - **Personal Productivity:** Notes & To-Do lists, Calendar.
 - **Knowledge & Daily Discovery:** Real-time Weather, Today in History, NASA Astronomy Picture of the Day.

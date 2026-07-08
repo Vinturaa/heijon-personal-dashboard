@@ -3,6 +3,7 @@
  */
 
 import { db } from '../utils/db.js'
+import { getLanguage, setLanguage, t } from '../utils/i18n.js'
 import { storage } from '../utils/storage.js'
 
 export function initSettingsModal() {
@@ -16,6 +17,15 @@ export function initSettingsModal() {
         <button class="modal-close" id="settings-close">&times;</button>
       </div>
       <div class="modal-body" style="padding:20px; display:flex; flex-direction:column; gap:16px;">
+
+        <div class="settings-section">
+          <div class="settings-label">Dil</div>
+          <div class="settings-desc">Uygulama dili</div>
+          <select id="language-select" class="form-select" style="margin-top:10px;">
+            <option value="tr">Türkçe</option>
+            <option value="en">English</option>
+          </select>
+        </div>
 
         <div class="settings-section">
           <div class="settings-label">Veri Yönetimi</div>
@@ -39,6 +49,9 @@ export function initSettingsModal() {
   `
 
   document.body.appendChild(modal)
+  const languageSelect = document.querySelector('#language-select')
+  languageSelect.value = getLanguage()
+  languageSelect.addEventListener('change', e => setLanguage(e.target.value))
 
   document.querySelector('#settings-close').addEventListener('click', () => {
     modal.classList.add('hidden')
@@ -50,7 +63,7 @@ export function initSettingsModal() {
 
   document.getElementById('clear-all-btn').addEventListener('click', async () => {
     const confirmed = confirm(
-      'Tüm Heijon verileri silinecek!\n\nNotlar, alarmlar, widget düzeni ve tüm ayarlar sıfırlanacak.\n\nDevam etmek istiyor musunuz?'
+      t('Tüm Heijon verileri silinecek!\n\nNotlar, alarmlar, widget düzeni ve tüm ayarlar sıfırlanacak.\n\nDevam etmek istiyor musunuz?')
     )
     if (!confirmed) return
 
@@ -59,10 +72,10 @@ export function initSettingsModal() {
       await db.deleteAll()
       // Clear localStorage
       storage.clear()
-      alert('Tüm veriler silindi. Sayfa yenileniyor...')
+      alert(t('Tüm veriler silindi. Sayfa yenileniyor...'))
       setTimeout(() => location.reload(), 500)
     } catch (err) {
-      alert('Silme sırasında hata oluştu: ' + err.message)
+      alert(t('Silme sırasında hata oluştu: ') + err.message)
     }
   })
 
