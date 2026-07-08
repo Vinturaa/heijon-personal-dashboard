@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Heijon — Modern kişisel yönetim panosu. Notlar, alarm, hava durumu, takvim, mail ve daha fazlası tek bir yerde." />
+    <meta name="theme-color" content="#0f0f1a" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Heijon Dashboard" />
+    <meta property="og:description" content="Modern kişisel yönetim panosu" />
+    <meta property="og:type" content="website" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js" defer></script>
+
+    <title>Heijon — Dashboard</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Header -->
+      <header id="heijon-header">
+        <div class="header-left">
+          <div class="logo">
+            <span class="logo-icon">⬡</span>
+            <span class="logo-text">Heijon</span>
+          </div>
+        </div>
+        <div class="header-center">
+          <div id="search-bar-container"></div>
+        </div>
+        <div class="header-right">
+          <select id="theme-select" class="search-engine-select" title="Tema Seç" style="font-size:12px; border:1px solid var(--glass-border); border-radius:4px; padding:2px 4px; outline:none;">
+            <option value="dark">🌙 Koyu</option>
+            <option value="light">☀️ Açık</option>
+            <option value="cyberpunk">🌃 Cyberpunk</option>
+          </select>
+          <div id="header-clock"></div>
+          <div id="notification-bell-container"></div>
+          <div class="user-avatar" id="user-menu-btn" title="Ayarlar">
+            <span>⚙</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Notification Panel -->
+      <div id="notification-panel" class="notification-panel hidden"></div>
+
+      <!-- Main Dashboard Grid -->
+      <main id="dashboard-grid" class="dashboard-grid">
+        <!-- Widgets injected by JS -->
+      </main>
+
+      <!-- Edit Mode Overlay -->
+      <div id="edit-mode-bar" class="edit-mode-bar hidden">
+        <div class="edit-mode-inner">
+          <ph-icon name="arrows-out-cardinal" weight="bold"></ph-icon>
+          <span>Düzenleme Modu — Widget'ları sürükleyerek yeniden sıralayın</span>
+          <button id="reset-layout-btn" class="btn btn-ghost btn-sm">
+            <ph-icon name="arrow-counter-clockwise"></ph-icon>
+            Sıfırla
+          </button>
+          <button id="exit-edit-btn" class="btn btn-primary btn-sm">
+            <ph-icon name="check"></ph-icon>
+            Bitti
+          </button>
+        </div>
+      </div>
+
+      <!-- Floating Edit Toggle -->
+      <button id="toggle-edit-btn" class="fab" title="Düzenleme Modunu Aç/Kapat">
+        <ph-icon name="pencil-simple" weight="bold"></ph-icon>
+      </button>
+
+      <!-- Toast Notifications -->
+      <div id="toast-container" class="toast-container"></div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
