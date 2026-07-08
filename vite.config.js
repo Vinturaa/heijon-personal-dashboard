@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite'
 
-export default defineConfig({
-  base: '/heijon-personal-dashboard/',
+export default defineConfig(({ command }) => ({
+  base: command === 'build' ? '/heijon-personal-dashboard/' : '/',
   server: {
     port: 5173,
     open: true,
@@ -11,4 +11,4 @@ export default defineConfig({
     sourcemap: false,
     minify: 'esbuild',
   },
-})
+}))
